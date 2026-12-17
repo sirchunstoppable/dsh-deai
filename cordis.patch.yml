@@ -1,0 +1,8 @@
+# dsh-deai 的 bundle patch：把插件挂进本 profile 的配置树。
+# 行 id 即设置命名空间（设置面板通过它读写配置），不要改动。
+- insert:
+    - id: dsh-deai
+      name: 'dsh-deai'
+      config:
+        severityThreshold: info
+        autoInjectSpec: true

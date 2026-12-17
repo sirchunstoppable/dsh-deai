@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "De-AI (deai)",
+    "description": "Detect and fix the \"AI flavor\" in AI-generated frontend UI during vibe coding: fluff copy, purple/cyan gradients, oversized radii, glassmorphism, emoji abuse, mock data, and more. Ships a system-prompt spec, scan/fix agent tools, and a chat panel.",
+    "detail": "De-AI (deai) makes AI-generated interfaces look hand-crafted. It does three things:\n\n1. **Before generation**: injects a de-AI spec into the system prompt.\n2. **After generation**: `deai_scan` tool reports AI-flavor hits with samples and fixes.\n3. **One-click fix**: `deai_fix` tool rewrites gradients, radii, emoji and fluff.\n\nCovers 6 categories / 30+ signals: copy (empty-state fluff, marketing tone, exclamations, redundant labels, half-English), visual (purple/cyan gradients, glassmorphism, gradient shadows, decorative SVG), components (emoji-per-number, badge abuse, hover scale), structure (empty sections, mock charts)."
+  }
+}

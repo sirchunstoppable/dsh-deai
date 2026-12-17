@@ -1,0 +1,159 @@
+{
+  "$schema": "https://example.com/deai-rules.schema.json",
+  "version": 1,
+  "signals": {
+    "copy": {
+      "label": "文案去味",
+      "rules": [
+        {
+          "id": "empty-state-fluff",
+          "pattern": "(暂无数据|还没有.*)(，|,)?(快去|赶紧|来|点击).*(吧|呀|哦|~)",
+          "example": "暂无数据，快去创建吧~",
+          "fix": "保留核心状态词，删除煽动性尾句与波浪号",
+          "severity": "warn"
+        },
+        {
+          "id": "marketing-tone",
+          "pattern": "赋能|助力|极致|一站式|高效|智能|轻松|一键|超强|专业级|颠覆|全新",
+          "example": "一站式高效管理平台",
+          "fix": "改为直白动词：如「管理平台」",
+          "severity": "warn"
+        },
+        {
+          "id": "exclamation",
+          "pattern": "！|!",
+          "example": "注册成功！",
+          "fix": "去掉感叹号，陈述式结尾",
+          "severity": "info"
+        },
+        {
+          "id": "redundant-label",
+          "pattern": "(请输入|请选择|请输入您的).*(必填|（必填）)",
+          "example": "请输入您的用户名（必填）",
+          "fix": "label 只留「用户名」，必填用 * 号或占位符表达",
+          "severity": "warn"
+        },
+        {
+          "id": "placeholder-explain",
+          "pattern": "(此处|这里|可以|将).*(显示|展示|用于)",
+          "example": "这里将显示你的内容",
+          "fix": "删除或替换为真实内容提示",
+          "severity": "info"
+        },
+        {
+          "id": "half-english",
+          "pattern": "(Loading|Success|Error|No Data|Submit|Save|Cancel).*(加载|成功|错误|提交|保存|取消)",
+          "example": "Loading... 加载中",
+          "fix": "统一为一种语言，UI 文案选中文",
+          "severity": "warn"
+        }
+      ]
+    },
+    "visual": {
+      "label": "视觉去味",
+      "rules": [
+        {
+          "id": "purple-gradient",
+          "pattern": "#7c3aed|#8b5cf6|#a855f7|#6d28d9|#4f46e5|indigo|violet|purple-",
+          "example": "bg-gradient-to-r from-purple-500 to-indigo-500",
+          "fix": "换中性色或单色，避免紫→靛渐变",
+          "severity": "warn"
+        },
+        {
+          "id": "cyan-gradient",
+          "pattern": "#06b6d4|#0ea5e9|#3b82f6|#22d3ee|cyan|sky-|blue-600.*gradient",
+          "example": "from-cyan-500 to-blue-500",
+          "fix": "换中性色或单色",
+          "severity": "warn"
+        },
+        {
+          "id": "oversized-radius",
+          "pattern": "rounded-(2xl|3xl|4xl|full)",
+          "example": "rounded-3xl",
+          "fix": "降到 rounded-lg 或 xl",
+          "severity": "info"
+        },
+        {
+          "id": "glassmorphism",
+          "pattern": "backdrop-blur|backdrop-filter|bg-white\\/\\d+|glass",
+          "example": "backdrop-blur-xl bg-white/30",
+          "fix": "用实色背景替代玻璃拟态",
+          "severity": "warn"
+        },
+        {
+          "id": "gradient-shadow",
+          "pattern": "shadow-(purple|indigo|blue|violet|cyan)-\\d+",
+          "example": "shadow-purple-500/20",
+          "fix": "用中性投影 shadow-md 或去除",
+          "severity": "warn"
+        },
+        {
+          "id": "hero-three-col",
+          "pattern": "hero.*(features|grid|cards)|三段式",
+          "example": "hero + features + cta",
+          "fix": "合并或精简信息层级",
+          "severity": "info"
+        },
+        {
+          "id": "decorative-svg",
+          "pattern": "<svg.*(wave|blob|sparkle|particle)|波浪|粒子",
+          "example": "<svg>波浪装饰</svg>",
+          "fix": "删除纯装饰 SVG",
+          "severity": "info"
+        }
+      ]
+    },
+    "component": {
+      "label": "组件滥用",
+      "rules": [
+        {
+          "id": "emoji-every-number",
+          "pattern": "[0-9]+\\s*(🚀|✨|📈|📊|🎯|💡|🔥|⭐|✅)",
+          "example": "3 个 🚀 功能",
+          "fix": "删除 emoji，数字即可",
+          "severity": "warn"
+        },
+        {
+          "id": "over-badge",
+          "pattern": "(badge|chip|tag).*(badge|chip|tag)",
+          "example": "三层嵌套 badge",
+          "fix": "保留一个层级，其余折叠",
+          "severity": "info"
+        },
+        {
+          "id": "hover-scale",
+          "pattern": "hover:scale-|hover:-translate-y|transition.*transform",
+          "example": "hover:scale-105",
+          "fix": "去掉缩放，保留 subtle 色变或阴影",
+          "severity": "info"
+        },
+        {
+          "id": "learn-more-arrow",
+          "pattern": "了解更多|了解更多\\s*→|Learn more",
+          "example": "了解更多 →",
+          "fix": "改成明确动作：「查看文档」",
+          "severity": "warn"
+        }
+      ]
+    },
+    "structure": {
+      "label": "结构去味",
+      "rules": [
+        {
+          "id": "empty-section",
+          "pattern": "<section[^>]*>\\s*<\\/section>",
+          "example": "空 section 标签",
+          "fix": "删除空 section",
+          "severity": "warn"
+        },
+        {
+          "id": "mock-chart",
+          "pattern": "(mock|假|示例|占位).*(chart|数据|graph|图)",
+          "example": "mock 数据图表",
+          "fix": "无真实数据源时移除图表",
+          "severity": "warn"
+        }
+      ]
+    }
+  }
+}

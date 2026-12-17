@@ -1,0 +1,60 @@
+{
+  "name": "dsh-deai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "去 AI 味（dsh-deai）— vibe coding 时自动检测并修复前端 UI 的「AI 味」：废话文案、紫色/青色渐变、过度圆角、玻璃拟态、emoji 滥用、mock 数据等。",
+  "author": "sirchunstoppable",
+  "homepage": "https://github.com/sirchunstoppable/dsh-deai#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sirchunstoppable/dsh-deai.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "icon": "icon.svg",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "rules.json",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "de-ai",
+    "ui",
+    "frontend",
+    "vibe-coding"
+  ],
+  "license": "MIT"
+}
